@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /cms-admin/
+Allow: /
+
+Sitemap: /sitemap.xml

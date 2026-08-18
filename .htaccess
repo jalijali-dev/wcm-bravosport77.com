@@ -1,0 +1,11 @@
+RewriteEngine On
+
+# Pretty permalinks — approved format: /berita/{slug}, /kategori/{slug}
+RewriteRule ^berita/([A-Za-z0-9\-]+)/?$ berita.php?slug=$1 [L,QSA]
+RewriteRule ^kategori/([A-Za-z0-9\-]+)/?$ kategori.php?slug=$1 [L,QSA]
+
+# Never serve cms-admin config or the admin panel through a bare rewrite
+# fallthrough — this only routes the two public patterns above, so no
+# change of admin access rules needed here.
+
+ErrorDocument 404 /404.php

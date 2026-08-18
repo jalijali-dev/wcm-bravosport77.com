@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Progress Roadmap — WCM 1 - Version 2 (BRAVO SPORT 77)</title>
+<style>
+  :root{
+    --green:#1a9c50;
+    --green-bg:#eafaf1;
+    --amber:#e08a1f;
+    --amber-bg:#fff6e8;
+    --gray:#9aa0ab;
+    --gray-bg:#f1f2f5;
+    --ink:#1c2333;
+    --muted:#6b7488;
+    --line:#e2e5ee;
+    --bg:#f4f5f8;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; font-family:'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background:var(--bg); color:var(--ink); padding:28px 20px 60px;
+  }
+  .wrap{max-width:1100px; margin:0 auto;}
+  .head{
+    display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap;
+    gap:16px; margin-bottom:28px;
+  }
+  .head h1{font-size:22px; margin:0 0 6px;}
+  .head .meta{font-size:13px; color:var(--muted); margin:2px 0;}
+  .head .meta strong{color:var(--ink);}
+  .legend{display:flex; align-items:center; gap:18px; font-size:13px; color:var(--muted);}
+  .legend span{display:inline-flex; align-items:center; gap:6px;}
+  .dot{width:10px; height:10px; border-radius:3px; display:inline-block;}
+  .dot.green{background:var(--green);}
+  .dot.amber{background:var(--amber);}
+  .dot.gray{background:#c7cbd6;}
+
+  .timeline{position:relative; padding-left:44px;}
+  .timeline::before{
+    content:''; position:absolute; left:15px; top:10px; bottom:10px; width:2px; background:var(--line);
+  }
+  .item{position:relative; margin-bottom:20px;}
+  .item .node{
+    position:absolute; left:-44px; top:18px; width:32px; height:32px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; background:#fff;
+    border:3px solid var(--line); z-index:1;
+  }
+  .item .node::after{content:''; width:12px; height:12px; border-radius:50%;}
+  .item.green .node{border-color:var(--green);}
+  .item.green .node::after{background:var(--green);}
+  .item.amber .node{border-color:var(--amber);}
+  .item.amber .node::after{background:var(--amber);}
+  .item.gray .node{border-color:#d5d8e0;}
+  .item.gray .node::after{background:#c7cbd6;}
+
+  .card{
+    background:#fff; border:1.5px solid var(--line); border-radius:10px; padding:18px 20px;
+  }
+  .item.green .card{border-color:var(--green);}
+  .item.amber .card{border-color:var(--amber);}
+  .item.gray .card{border-color:var(--line);}
+
+  .card-top{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:8px;}
+  .card-top h3{font-size:16px; margin:0; font-weight:800;}
+  .badge{
+    font-size:11px; font-weight:800; letter-spacing:.04em; text-transform:uppercase;
+    padding:4px 10px; border-radius:5px; white-space:nowrap;
+  }
+  .item.green .badge{color:var(--green); background:var(--green-bg);}
+  .item.amber .badge{color:var(--amber); background:var(--amber-bg);}
+  .item.gray .badge{color:var(--gray); background:var(--gray-bg);}
+
+  .card p{margin:0; font-size:13.5px; line-height:1.65; color:#3a4152;}
+  .card p b{color:var(--ink);}
+
+  .footnote{margin-top:26px; font-size:11.5px; color:var(--muted); text-align:center;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div>
+      <h1>Progress Roadmap — WCM 1 - Version 2</h1>
+      <div class="meta"><strong>BRAND:</strong> BRAVO SPORT 77</div>
+      <div class="meta"><strong>DOMAIN:</strong> belum ditentukan (dev: localhost:8008/wcm1_version2)</div>
+      <div class="meta">Status per 15 Agustus 2026</div>
+    </div>
+    <div class="legend">
+      <span><span class="dot green"></span>Selesai</span>
+      <span><span class="dot amber"></span>Sebagian</span>
+      <span><span class="dot gray"></span>Belum mulai</span>
+    </div>
+  </div>
+
+  <div class="timeline">
+
+    <div class="item green">
+      <div class="node"></div>
+      <div class="card">
+        <div class="card-top"><h3>Fase 0 — Pondasi</h3><span class="badge">Selesai</span></div>
+        <p>Folder <b>wcm1_version2</b> dibuat & connect ke Cowork sendiri. Database MySQL dev lokal <b>wpm_cms_wcm1_version2</b> sudah dibuat operator, kredensial &amp; secret terisolasi penuh dari wcm1_version1/wcm2_version1/Kepala (CMS_AI_ENC_SECRET digenerate ulang, GROWTH_AGENT_DIGEST_TOKEN direset). Domain &amp; hosting production masih belum ditentukan — Git repo &amp; GSC nyusul di Fase 5.</p>
+      </div>
+    </div>
+
+    <div class="item green">
+      <div class="node"></div>
+      <div class="card">
+        <div class="card-top"><h3>Fase 1 — Backend: Schema &amp; Adaptasi CMS</h3><span class="badge">Selesai</span></div>
+        <p><b>cms-admin/</b> di-clone dari wcm1_version1 (nearest tentakel, sudah bersih dari livescore/sport_key). Tabel <b>pages</b>, <b>article_categories</b>, <b>article_tags</b> auto-created oleh schema-guard.php begitu admin panel diakses — gak perlu migration manual. Login admin panel sudah tervalidasi jalan.</p>
+      </div>
+    </div>
+
+    <div class="item green">
+      <div class="node"></div>
+      <div class="card">
+        <div class="card-top"><h3>Fase 2 — Backend: Isi Konten Struktural</h3><span class="badge">Selesai</span></div>
+        <p>Database sudah berisi konten asli (5+ artikel published saat testing). 3 kategori final — <b>Padel, Bola, Lifestyle</b> — dipastikan ada di <b>article_categories</b> lewat script sekali-pakai <b>_ensure-categories.php</b> (idempotent, INSERT IGNORE, gak nyentuh kategori/artikel lain).</p>
+      </div>
+    </div>
+
+    <div class="item amber">
+      <div class="node"></div>
+      <div class="card">
+        <div class="card-top"><h3>Fase 3 — Frontend: Bangun dari Mockup</h3><span class="badge">Sebagian</span></div>
+        <p>Frontend publik dibangun penuh dari nol, nyambung ke data CMS real (bukan hardcode): <b>index.php</b> (hero + berita terkait, grid berita terkini, terpopuler + topik tags), <b>kategori.php</b>, <b>berita.php</b>, <b>404.php</b> — permalink <b>/berita/{slug}</b> &amp; <b>/kategori/{slug}</b>. Header di-redesign dua lapis (topbar terang + nav bar dark, underline amber untuk active-state), referensi struktur SindoNews &amp; BolaSport tanpa niru warnanya. 3 bug ditemukan &amp; sudah difix: base-path link (helper <b>fe_url()</b>), sticky-nav nested di &lt;header&gt;, dan "Invalid parameter number" di query artikel terkait. Belum: verifikasi final <b>_ensure-categories.php</b> sudah dijalankan operator &amp; link kategori gak 404 lagi.</p>
+      </div>
+    </div>
+
+    <div class="item amber">
+      <div class="node"></div>
+      <div class="card">
+        <div class="card-top"><h3>Fase 4 — Branding &amp; Polish</h3><span class="badge">Sebagian</span></div>
+        <p>Nama brand final: <b>BRAVO SPORT 77</b> (badge nav "BS77"), sudah diganti di seluruh frontend + admin panel (config/app.php, login.php, growth-agent-digest.php, prompt-control-edit.php), termasuk sisa komentar kode internal yang masih nyebut "olahraga77.com". Palet navy+amber konsisten. Belum: logo &amp; favicon asli, sitemap.xml.</p>
+      </div>
+    </div>
+
+    <div class="item gray">
+      <div class="node"></div>
+      <div class="card">
+        <div class="card-top"><h3>Fase 5 — Pra-Launch</h3><span class="badge">Belum Mulai</span></div>
+        <p>Belum relevan — nunggu Fase 3-4 tuntas &amp; domain ditentukan dulu. Mencakup: Git repo, <b>.cpanel.yml</b>, hosting production, submit sitemap ke GSC, migrasi kredensial DB ke production.</p>
+      </div>
+    </div>
+
+    <div class="item gray">
+      <div class="node"></div>
+      <div class="card">
+        <div class="card-top"><h3>Fase 6 — AI Automation Layer</h3><span class="badge">Belum Mulai</span></div>
+        <p>Modul Growth Agent ikut ter-clone dari wcm1_version1 (kode &amp; prasyarat sudah ada). Belum aktif dipakai generate konten untuk BRAVO SPORT 77 — prompt/style rules masih warisan wcm1_version1 (fokus sepak bola), belum disesuaikan ke 3 kategori final (Padel, Bola, Lifestyle).</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footnote">Detail checklist per item ada di docs/HANDOFF.md · Sumber narasi fase: docs/ROADMAP.md · wcm1_version2</div>
+</div>
+</body>
+</html>

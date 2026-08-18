@@ -1,0 +1,29 @@
+# Sensitive config (contains real credentials/secrets)
+cms-admin/config/database.php
+cms-admin/config/app.php
+cms-admin/config/cc-export-token.php
+.env
+.env.local
+.env.production
+*.env
+
+# User-uploaded content (not source code, can get large)
+uploads/
+cms-admin/uploads/
+
+# Build/deploy artifacts
+*.zip
+*.bak
+
+# Scratch folder for deployment packages / migration files
+migration/
+
+# OS/editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/
+
+# Logs
+*.log
