@@ -7,11 +7,8 @@ status checklist itu khusus untuk proyek `wcm1_version2`.
 - [x] `config/database.php` diarahkan ke `wpm_cms_wcm1_version2` (dev
       lokal, docker `mysql`/`root`/`root`).
 - [ ] Database `wpm_cms_wcm1_version2` **belum dibuat** di MySQL —
-      operator perlu create manual (phpMyAdmin). Tidak ada file migration
-      terpisah: begitu database kosong ada & admin panel diakses,
-      `schema-guard.php` (dipanggil dari `pages.php` dkk) auto-create
-      tabel `pages`, `article_categories`, `article_tags`,
-      `article_tag_map`, dst saat halaman terkait pertama kali dibuka.
+      operator perlu create manual (phpMyAdmin), lalu jalankan schema
+      migration.
 - [ ] Ganti ke kredensial production begitu hosting siap.
 
 ## 2. Isolasi Kredensial & Secret
@@ -34,90 +31,49 @@ status checklist itu khusus untuk proyek `wcm1_version2`.
 ## 4. Branding & Konten Netral
 - [x] Tagline, login page, digest message, default created-by sudah
       diganti dari "Olahraga77.com" ke placeholder "WCM1.VERSION2".
-- [x] Komentar kode internal (bukan user-facing) yang masih menyebut
-      "olahraga77.com" sudah dibersihkan (`cms-admin/includes/sidebar.php`,
-      `cms-admin/pages/dashboard.php`, `cms-admin/pages/pages.php`).
-- [x] **Brand final ditentukan operator: "BRAVO SPORT 77"** (15 Agu 2026).
-      Placeholder "WCM1.VERSION2" / badge "W1V2" sudah diganti di seluruh
-      project — frontend (`includes/header.php`, `includes/footer.php`,
-      `index.php`, `kategori.php`, `berita.php`, `404.php`) dan admin
-      panel (`cms-admin/config/app.php` tagline, `cms-admin/login.php`,
-      `cms-admin/api/growth-agent-digest.php`,
-      `cms-admin/pages/prompt-control-edit.php`). Nav badge disingkat jadi
-      "BS77" (butuh ruang sempit). Label "PLACEHOLDER BRAND" di bawah
-      logo header dan kalimat "nama final menunggu keputusan operator"
-      di footer sudah dihapus karena brand sudah final.
+- [ ] Komentar kode internal (bukan user-facing) di beberapa file masih
+      menyebut "olahraga77.com" — harmless, tapi bisa dibersihkan nanti
+      (`includes/sidebar.php`, `pages/dashboard.php`, `pages/pages.php`).
+- [ ] Ganti placeholder "WCM1.VERSION2" ke nama brand final begitu
+      ditentukan.
 - [ ] Konten (artikel) — belum ada, akan digenerate terpisah nanti,
       jangan copy-paste dari tentakel lain.
-- [x] **Topbar header di-redesign 15 Agu 2026** (referensi struktur
-      SindoNews, bukan warna) — `includes/header.php` +
-      `assets/css/frontend.css`. Topbar (baris logo+search) diganti
-      background terang/putih dengan logo navy + tagline kecil "Kabar
-      Cepat, Analisis Tepat" (operator dikonfirmasi lewat AskUserQuestion:
-      pilih terang, bukan tetap navy gelap — biar kontras 2 lapis sama
-      nav bar kategori di bawahnya yang tetap dark). Search bar jadi
-      bentuk pill/rounded dengan tombol ikon kaca pembesar. Tombol "Get
-      App"/"Login" (gak relevan, situs ini gak ada app/login publik)
-      dihapus, diganti hamburger-button kanan (visual only, belum ada JS
-      toggle — cuma tampil di layar sempit ≤860px, disembunyikan di
-      desktop lewat CSS). Nav kategori (bar bawah) tetap dark navy,
-      active-state diganti dari block background jadi underline amber
-      (`border-bottom`) biar lebih clean. Class lama yang gak kepakai
-      lagi (`.topbar-actions`, `.topbar-date`) sudah dihapus dari CSS.
-      Sudah ditest render desktop & mobile (375px) di browser dev — gak
-      numpuk, search bar full-width di breakpoint mobile.
 
 ## 5. Frontend Publik
-- [x] **Mockup homepage disetujui operator 15 Agu 2026** — palet navy +
-      amber, menu nav gaya bar solid (referensi BolaSport.com) dengan 3
-      kategori: **Padel, Bola, Lifestyle**, permalink `/berita/{slug}`.
-- [x] Frontend publik dari nol dibangun (reuse hanya
-      `cms-admin/config/database.php`, bukan logic tampilan admin), file
-      ditulis langsung ke folder `wcm1_version2/` di device operator:
-      - `index.php` — homepage (headline + grid berita terbaru + sidebar
-        terpopuler by views), baca dari tabel `pages` (status=published)
-        + `article_categories`.
-      - `kategori.php?slug=...` → routed ke `/kategori/{slug}` — list
-        artikel per kategori + pagination.
-      - `berita.php?slug=...` → routed ke `/berita/{slug}` — halaman
-        artikel penuh, related articles, view counter (+1 tiap load,
-        best-effort/non-blocking).
-      - `404.php` — halaman not-found kustom.
-      - `includes/db.php`, `includes/functions.php`,
-        `includes/header.php`, `includes/footer.php` — shared layout &
-        helper, terpisah total dari `cms-admin/includes/` (tidak reuse
-        logic admin).
-      - `assets/css/frontend.css` — stylesheet standalone hasil turunan
-        mockup (navy `#0a1128`/`#111c3f`/`#1a2a5e`/`#22357a` + amber
-        `#f2a93b`/`#f6bd63`).
-      - `.htaccess` — rewrite rule `/berita/{slug}` → `berita.php`,
-        `/kategori/{slug}` → `kategori.php`, custom 404.
-      - `robots.txt` — disallow `/cms-admin/`, referensi `/sitemap.xml`
-        (sitemap belum dibuat, lihat poin 7).
-- [ ] **Belum bisa ditest end-to-end** — nunggu database
-      `wpm_cms_wcm1_version2` dibuat (poin 1) dan minimal 1 artikel
-      published + kategori `padel`/`bola`/`lifestyle` ada di
-      `article_categories` (slug harus persis `padel`, `bola`,
-      `lifestyle` biar link nav & footer match — kategori default yang
-      di-seed otomatis oleh `pages.php` beda nama, cek/ubah manual di
-      admin panel begitu bisa login).
-- [ ] Struktur permalink & palet sudah beda dari wcm1_version1,
-      wcm2_version1, Kepala secara desain — belum ada pengecekan visual
-      side-by-side final (opsional, cuma double-check).
+- [ ] Belum dibangun sama sekali. Butuh: struktur permalink, palet
+      warna, layout — semua harus beda dari wcm1_version1, wcm2_version1,
+      dan Kepala. Perlu mockup yang disetujui operator dulu sebelum
+      ngoding (sama seperti proses wcm2_version1).
 
 ## 6. Deploy Workflow
-- [ ] Git repo belum dibuat.
-- [ ] `.cpanel.yml` belum dibuat (bisa adaptasi dari wcm1_version1 sekali
-      repo & path production sudah jelas).
+- [x] `.gitignore` dilengkapi (ternyata belum ada di disk meski catatan
+      sebelumnya bilang sudah — dibuat ulang 18 Agu 2026, exclude
+      `database.php`/`app.php`/`cc-export-token.php` supaya secret asli
+      gak ke-commit). `.example` file untuk `database.php`/`app.php`
+      dibuat juga (secret di-strip jadi `CHANGE_ME`).
+- [x] Git repo dibuat & di-push ke
+      `github.com/jalijali-dev/wcm-bravosport77.com` (branch `main`,
+      commit awal, working tree bersih, tracking `origin/main`).
+      18 Agu 2026.
+- [x] `.cpanel.yml` dibuat, diadaptasi dari `wcm1_version1` (rsync +
+      exclude `database.php`/`app.php`/`uploads` + fix permission
+      755/644). **Masih placeholder** `DEPLOYPATH=/home/USERNAME/public_html/`
+      — perlu diganti ke path docroot production asli `bravosport77.com`
+      sebelum "Deploy HEAD Commit" pertama di cPanel.
+- [ ] Domain `bravosport77.com` — brand sudah fix (dipakai juga sebagai
+      `CMS_ADMIN_TAGLINE` di `config/app.php`), tapi docroot/hosting
+      production path belum dikonfirmasi ke sesi ini.
+- [ ] Database production: operator konfirmasi hosting/kredensial MySQL
+      sudah siap, tapi belum ditempel ke `database.php` di server (file
+      ini gitignored, isi manual di server — lihat poin 1 di bawah).
 
 ## 7. SEO Dasar
-- [ ] `robots.txt` sudah ada (poin 5), tapi `sitemap.xml` & favicon
-      belum dibuat — nyusul.
+- [ ] robots.txt, sitemap.xml, favicon — belum dibuat, nyusul setelah
+      frontend publik jadi.
 
 ## 8. Verifikasi Akhir
-- [ ] Belum ada yang bisa diverifikasi penuh — admin panel belum bisa
-      login/publish artikel sampai database dibuat (poin 1), dan
-      frontend publik belum bisa ditest end-to-end sampai ada data.
+- [ ] Belum ada yang bisa diverifikasi (admin panel belum bisa login
+      penuh sampai database dibuat).
 
 ---
 *Update dokumen ini setiap ada progress baru — jangan hapus history,

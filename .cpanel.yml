@@ -1,0 +1,26 @@
+---
+deployment:
+  tasks:
+    # cPanel Git Version Control clones the repo into its own working
+    # directory (e.g. /home/bravosport77/repositories/wcm-bravosport77),
+    # NOT the live document root. This deployment task is what actually
+    # copies the pulled files into public_html on every "Deploy HEAD
+    # Commit".
+    #
+    # Confirmed via File Manager screenshot (18 Agu 2026): home dir is
+    # /home/bravosport77, public_html is empty (only default cgi-bin).
+    #
+    # --exclude flags protect files that must never be overwritten by a
+    # git deploy: the real database.php/app.php (gitignored, live only on
+    # the server) and uploaded media (also gitignored, grows on the server).
+    - export DEPLOYPATH=/home/bravosport77/public_html/
+    - /usr/bin/rsync -av --exclude='.git' --exclude='.cpanel.yml' --exclude='cms-admin/config/database.php' --exclude='cms-admin/config/app.php' --exclude='uploads' ./ $DEPLOYPATH
+    # rsync from this host has repeatedly landed .htaccess (and other
+    # files) with permissions Apache can't read (403 "Server unable to
+    # read htaccess file, denying access to be safe"), even though the
+    # source file in git is fine. Force sane permissions on every deploy
+    # so this stops being a manual fix: directories traversable+readable
+    # (755), files readable (644).
+    - /usr/bin/find $DEPLOYPATH -maxdepth 1 -type f -exec chmod 644 {} \;
+    - /usr/bin/find $DEPLOYPATH/includes $DEPLOYPATH/assets $DEPLOYPATH/cms-admin -type d -exec chmod 755 {} \;
+    - /usr/bin/find $DEPLOYPATH/includes $DEPLOYPATH/assets $DEPLOYPATH/cms-admin -type f -exec chmod 644 {} \;
